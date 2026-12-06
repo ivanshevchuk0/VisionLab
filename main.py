@@ -2,6 +2,7 @@ import cv2 as cv
 
 from capture_frames import capture_background
 from segmentation import detect_color
+from compositing import apply_cloak
 
 
 def main():
@@ -14,31 +15,28 @@ def main():
             raise SystemExit(1)  # even if we exit here, the finally bock is executed
 
         background = capture_background(cap, 60)
-        mask = detect_color(background)
 
-        cv.imshow("Background", background)
-        cv.imshow("Mask 1", mask)
+        while True:
+            ret, frame = cap.read()
+            if not ret:
+                print("Can't receive frame! ")
+                break
+            mask = detect_color(frame)
+            
+            # cv.imshow("frame", frame)
+            # cv.imshow("Mask", mask)
 
-        cv.waitKey(0)
+            final_result = apply_cloak(frame, background, mask)
+            cv.imshow("Result", final_result)
+            if cv.waitKey(1) == ord("q"):
+                break
+
     except RuntimeError as e:
         print(e)
         raise SystemExit(1)
     finally:
         cap.release()
         cv.destroyAllWindows()
-
-    # while True:
-    #     ret, frame = cap.read()
-
-    #     if not ret:
-    #         print("Can't receive frame! ")
-    #         break
-
-    #     cv.imshow("frame", frame)
-
-    #     if cv.waitKey(1) == ord("q"):
-    #         break
-
 
 if __name__ == "__main__":
     main()
