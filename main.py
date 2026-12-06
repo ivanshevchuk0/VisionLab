@@ -14,11 +14,10 @@ def main():
             raise SystemExit(1)  # even if we exit here, the finally bock is executed
 
         background = capture_background(cap, 60)
-        mask1, mask2 = detect_color(background)
+        mask = detect_color(background)
 
         cv.imshow("Background", background)
-        cv.imshow("Mask 1", mask1)
-        cv.imshow("Mask 2", mask2)
+        cv.imshow("Mask 1", mask)
 
         cv.waitKey(0)
     except RuntimeError as e:

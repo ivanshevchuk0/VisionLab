@@ -11,9 +11,10 @@ def detect_color(frame):
     # H(openCV) = H(st.)/2
     # S(openCV) = (S(st.)/100) * 255
     # V(openCV) = (V(st.)/100) * 255
-    lower_red1 = np.array([0, 120, 70], dtype=np.uint8)
+    lower_red1 = np.array([0, 50, 70], dtype=np.uint8)
     upper_red1 = np.array([10, 255, 255], dtype=np.uint8)
-    lower_red2 = np.array([170, 120, 70], dtype=np.uint8)
+
+    lower_red2 = np.array([170, 50, 70], dtype=np.uint8)
     upper_red2 = np.array([179, 255, 255], dtype=np.uint8)
 
     # If a pixel's values fall within the specified range,
@@ -25,4 +26,15 @@ def detect_color(frame):
     # combine masks
     mask = cv.bitwise_or(mask1, mask2)
 
-    return mask1, mask2
+    # Bitwise AND between frame and itself preserves the original colors.
+    # The mask determines which pixels are copied to the resulting image.
+    # Pixels where the mask is 0 remain black.
+
+    # if mask_pixel != 0:
+        # result_pixel = frame_pixel & frame_pixel
+    # else:
+        # result_pixel = 0
+
+    result = cv.bitwise_and(frame, frame, mask=mask)
+
+    return result
