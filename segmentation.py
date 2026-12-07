@@ -11,10 +11,10 @@ def detect_color(frame):
     # H(openCV) = H(st.)/2
     # S(openCV) = (S(st.)/100) * 255
     # V(openCV) = (V(st.)/100) * 255
-    lower_red1 = np.array([0, 120, 40], dtype=np.uint8)
-    upper_red1 = np.array([12, 255, 255], dtype=np.uint8)
+    lower_red1 = np.array([0, 80, 30], dtype=np.uint8)
+    lower_red2 = np.array([165, 80, 30], dtype=np.uint8)
 
-    lower_red2 = np.array([165, 120, 40], dtype=np.uint8)
+    upper_red1 = np.array([12, 255, 255], dtype=np.uint8)
     upper_red2 = np.array([179, 255, 255], dtype=np.uint8)
 
     # If a pixel's values fall within the specified range,
@@ -37,4 +37,7 @@ def detect_color(frame):
 
     # result = cv.bitwise_and(frame, frame, mask=mask)
 
+    kernel = np.ones((3,3), np.uint8)
+    mask = cv.morphologyEx(mask, cv.MORPH_OPEN, kernel)
+    mask = cv.morphologyEx(mask, cv.MORPH_CLOSE, kernel)
     return mask

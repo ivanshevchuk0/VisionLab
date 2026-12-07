@@ -3,6 +3,8 @@ import cv2 as cv
 
 
 def apply_cloak(frame, background, mask):
+    kernel = np.ones((3,3), np.uint8)
+    mask = cv.dilate(mask, kernel, iterations=2)
     mask = cv.GaussianBlur(mask, (5, 5), 0)
     # R=\alpha B+(1-\alpha)F
     # normalize the mask
@@ -15,7 +17,7 @@ def apply_cloak(frame, background, mask):
 
     # only selected background pixels, everything else is black(extract the background behind the red object)
     # background_part = cv.bitwise_and(background, background, mask=mask)
-    # mask_inv = cv.bitwise_not(mask)
+    # mask_inv = cv.bitwisqe_not(mask)
     # frame_part = cv.bitwise_and(frame, frame, mask=mask_inv)
     # result = cv.add(frame_part, background_part)
 
