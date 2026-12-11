@@ -37,7 +37,11 @@ def detect_color(frame):
 
     # result = cv.bitwise_and(frame, frame, mask=mask)
 
+    refined = refine_mask(mask)
+    return refined
+
+def refine_mask(mask):
     kernel = np.ones((3,3), np.uint8)
-    mask = cv.morphologyEx(mask, cv.MORPH_OPEN, kernel)
-    mask = cv.morphologyEx(mask, cv.MORPH_CLOSE, kernel)
+    mask = cv.morphologyEx(mask, cv.MORPH_OPEN, kernel) # erosion -> dilation 
+    mask = cv.morphologyEx(mask, cv.MORPH_CLOSE, kernel) # dilation -> erosion
     return mask
