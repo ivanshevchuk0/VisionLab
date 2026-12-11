@@ -1,0 +1,14 @@
+[project]
+name = "vision-lab"
+version = "0.1.0"
+description = "Real-time computer vision application"
+requires-python = ">=3.10"
+
+
+dependencies = [
+    "numpy",
+    "opencv-python"
+]
+
+[tool.ruff]
+line-length = 88
