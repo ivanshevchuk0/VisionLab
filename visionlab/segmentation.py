@@ -39,7 +39,14 @@ def detect_color(frame, upper_hue, lower_hue, saturation, value):
     # result = cv.bitwise_and(frame, frame, mask=mask)
 
     refined = refine_mask(mask)
-    return refined
+    result = filter_components(refined)
+    cv.imshow("Mask 1", mask1)
+    cv.imshow("Mask 2", mask2)
+    cv.imshow("Raw Mask", mask)
+    cv.imshow("Refined Mask", refined)
+    cv.imshow("Filtered Mask", result)
+
+    return result
 
 
 def refine_mask(mask):
@@ -47,3 +54,29 @@ def refine_mask(mask):
     mask = cv.morphologyEx(mask, cv.MORPH_OPEN, kernel)  # erosion -> dilation
     mask = cv.morphologyEx(mask, cv.MORPH_CLOSE, kernel)  # dilation -> erosion
     return mask
+
+
+def filter_components(mask):
+    total_labels, label_ids, stats, _ = cv.connectedComponentsWithStats(mask)
+
+    if total_labels == 1:
+        return mask
+
+    max_area = 0
+    largest_label = 0
+
+    for i in range(1, total_labels):
+        area = stats[i, cv.CC_STAT_AREA]
+        if area > max_area:
+            max_area = area
+            largest_label = i
+
+    # example
+    # label_ids = np.array([
+    # [0, 0, 0, 0],
+    # [0, 1, 2, 2],
+    # [0, 1, 2, 2],
+    # [0, 3, 0, 0]
+    # ])
+    # largest_label = 2
+    return (label_ids == largest_label).astype(np.uint8) * 255
