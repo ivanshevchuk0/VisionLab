@@ -3,7 +3,7 @@ from time import perf_counter
 
 from capture_frames import capture_background
 from segmentation import detect_color
-from calibration import (create_calibration_window, get_calibration_values)
+from calibration import create_calibration_window, get_calibration_values
 from compositing import apply_cloak
 from metrics import PerformanceMetrics
 
@@ -32,7 +32,7 @@ def main():
 
             # processing
             start_proc = perf_counter()
-            hsv_values = get_calibration_values() # tuple
+            hsv_values = get_calibration_values()  # tuple
             mask = detect_color(frame, *hsv_values)
             final_result = apply_cloak(frame, background, mask)
             end_proc = perf_counter()
@@ -85,6 +85,8 @@ def main():
 
             if key == ord("q"):
                 break
+            elif key == ord("r"):
+                background = capture_background(cap, 60)
 
     except RuntimeError as e:
         print(e)
