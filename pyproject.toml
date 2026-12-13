@@ -7,7 +7,8 @@ requires-python = ">=3.10"
 
 dependencies = [
     "numpy",
-    "opencv-python"
+    "opencv-python",
+    "pytest"
 ]
 
 [tool.ruff]

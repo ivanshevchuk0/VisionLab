@@ -3,6 +3,7 @@ from time import perf_counter
 
 from capture_frames import capture_background
 from segmentation import detect_color
+from calibration import (create_calibration_window, get_calibration_values)
 from compositing import apply_cloak
 from metrics import PerformanceMetrics
 
@@ -20,6 +21,8 @@ def main():
 
         metrics = PerformanceMetrics()
 
+        create_calibration_window()
+
         while True:
             start = perf_counter()
             ret, frame = cap.read()
@@ -27,18 +30,24 @@ def main():
                 print("Can't receive frame! ")
                 break
 
-
             # processing
             start_proc = perf_counter()
-            mask = detect_color(frame)
+            hsv_values = get_calibration_values() # tuple
+            mask = detect_color(frame, *hsv_values)
             final_result = apply_cloak(frame, background, mask)
             end_proc = perf_counter()
-
+            cv.imshow("Mask", mask)
             metrics.update_processing(end_proc - start_proc)
 
             font = cv.FONT_HERSHEY_SIMPLEX
             cv.putText(
-                final_result, f"FPS: {metrics.fps:.2f}", (40, 40), font, 1, (0, 255, 0), 2
+                final_result,
+                f"FPS: {metrics.fps:.2f}",
+                (40, 40),
+                font,
+                1,
+                (0, 255, 0),
+                2,
             )
             cv.putText(
                 final_result,
