@@ -25,14 +25,9 @@ VisionLab is a webcam experiment that makes a red object appear transparent by r
 
 ![Mean and p95 processing latency by resolution, with a 33.3 ms reference line](assets/benchmarks/latency.png)
 
-<details>
-<summary>Throughput and pixel scaling plots</summary>
-
 ![Processing-only throughput by resolution on a log scale](assets/benchmarks/throughput.png)
 
 ![Mean and p95 processing time against megapixels per frame](assets/benchmarks/scaling.png)
-
-</details>
 
 | Resolution | Mean (ms) | Std. dev. (ms) | p95 (ms) | Processing FPS |
 | --- | ---: | ---: | ---: | ---: |
