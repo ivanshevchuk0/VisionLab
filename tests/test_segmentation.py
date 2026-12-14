@@ -1,7 +1,7 @@
+import cv2 as cv
 import numpy as np
 
-from visionlab.segmentation import (detect_color, refine_mask, filter_components)
-from visionlab.calibration import get_calibration_values
+from visionlab.segmentation import detect_color, filter_components, refine_mask
 
 
 def test_detect_red():
@@ -25,6 +25,23 @@ def test_detect_mixed_colors():
     assert mask.dtype == np.uint8
     assert np.all(mask[:, :5] == 255) # detected 
     assert np.all(mask[:, 5:] == 0) # was not detected
+
+
+def test_detect_red_across_hue_wraparound(monkeypatch):
+    def fail_if_displayed(*args):
+        raise AssertionError("Segmentation should not open a window")
+
+    monkeypatch.setattr(cv, "imshow", fail_if_displayed)
+    hsv = np.full((10, 15, 3), (0, 255, 255), dtype=np.uint8)
+    hsv[:, 5:10, 0] = 179
+    hsv[:, 10:, 1] = 0
+
+    frame = cv.cvtColor(hsv, cv.COLOR_HSV2BGR)
+    mask = detect_color(frame, 12, 165, 130, 30)
+
+    assert np.all(mask[:, :10] == 255)
+    assert np.all(mask[:, 10:] == 0)
+
 
 def test_refine_mask():
     mask = np.zeros((100, 100), dtype=np.uint8)

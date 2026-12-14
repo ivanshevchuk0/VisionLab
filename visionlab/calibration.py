@@ -1,21 +1,25 @@
 import cv2 as cv
 
-WINDOW_NAME = "Color Palette"
+from visionlab.segmentation import DEFAULT_HSV
 
-def onChange(_):
+WINDOW_NAME = "Color Palette"
+TRACKBARS = (
+    ("Low hue max", 90),
+    ("High hue min", 179),
+    ("Saturation min", 255),
+    ("Value min", 255),
+)
+
+
+def on_change(_):
     pass
 
+
 def create_calibration_window():
-    cv.namedWindow("Color Palette")
-    cv.createTrackbar("Hue - 1", WINDOW_NAME, 12, 90, onChange)
-    cv.createTrackbar("Hue - 2", WINDOW_NAME, 165, 179, onChange)
-    cv.createTrackbar("Saturation", WINDOW_NAME, 130, 255, onChange)
-    cv.createTrackbar("Value", WINDOW_NAME, 30, 255, onChange)
+    cv.namedWindow(WINDOW_NAME)
+    for (name, maximum), default in zip(TRACKBARS, DEFAULT_HSV):
+        cv.createTrackbar(name, WINDOW_NAME, default, maximum, on_change)
+
 
 def get_calibration_values():
-    upper_hue = cv.getTrackbarPos("Hue - 1", "Color Palette")
-    lower_hue = cv.getTrackbarPos("Hue - 2", "Color Palette")
-    saturation = cv.getTrackbarPos("Saturation", "Color Palette")
-    value = cv.getTrackbarPos("Value", "Color Palette")
-
-    return upper_hue, lower_hue, saturation, value
+    return tuple(cv.getTrackbarPos(name, WINDOW_NAME) for name, _ in TRACKBARS)

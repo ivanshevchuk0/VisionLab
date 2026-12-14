@@ -15,3 +15,10 @@ __pycache__/
 # Environment variables and secrets
 .env
 .env.*
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local captures used to select the demo figures
+assets/process_pictures/
