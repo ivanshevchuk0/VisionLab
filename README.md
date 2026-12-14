@@ -2,7 +2,7 @@
 
 VisionLab is a webcam experiment that makes a red object appear transparent by replacing its pixels with a previously captured view of the room. I built it to see how far color thresholding and simple mask operations could go, where the effect breaks down, and how the processing cost changes with frame size.
 
-## Demo
+## Old Demo
 
 ![Webcam result showing the doorway and shelving through the area held in front of the camera](assets/demo/webcam-result.jpg)
 
