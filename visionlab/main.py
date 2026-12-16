@@ -4,7 +4,7 @@ from time import perf_counter
 from visionlab.capture_frames import capture_background
 from visionlab.segmentation import detect_color
 from visionlab.calibration import create_calibration_window, get_calibration_values
-from visionlab.compositing import apply_cloak
+from visionlab.compositing import apply_cloak_roi
 from visionlab.metrics import PerformanceMetrics
 
 
@@ -32,7 +32,7 @@ def main():
             hsv_values = get_calibration_values()
             start_proc = perf_counter()
             mask = detect_color(frame, *hsv_values)
-            final_result = apply_cloak(frame, background, mask)
+            final_result = apply_cloak_roi(frame, background, mask)
             end_proc = perf_counter()
             cv.imshow("Selected Mask", mask)
             metrics.update_processing(end_proc - start_proc)
