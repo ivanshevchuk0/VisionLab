@@ -31,6 +31,32 @@ def save_plot(fig, filename):
     plt.close(fig)
 
 
+def plot_roi_pipeline():
+    path = RESULTS.parent / "results" / "roi_pipeline" / "comparison.json"
+    results = json.loads(path.read_text(encoding="utf-8"))["results"]
+    resolutions = [f"{row['width']}×{row['height']}" for row in results]
+    positions = range(len(resolutions))
+
+    fig, ax = make_plot("ROI pipeline comparison", "Frame size", "Processing latency (ms)")
+    for algorithm, label, color in (
+        ("baseline", "Full-frame", MEAN),
+        ("roi", "ROI", P95),
+    ):
+        for metric, marker, style in (("mean", "o", "-"), ("p95", "D", "--")):
+            ax.plot(
+                positions,
+                [row[algorithm][f"{metric}_ms"] for row in results],
+                color=color,
+                marker=marker,
+                linestyle=style,
+                label=f"{label} {metric}",
+            )
+    ax.set_xticks(positions, resolutions)
+    ax.set_ylim(bottom=0)
+    ax.legend(loc="upper left", frameon=False, ncol=2)
+    save_plot(fig, "roi-pipeline.png")
+
+
 def main():
     report = json.loads(RESULTS.read_text(encoding="utf-8"))
     results = sorted(report["results"], key=lambda row: row["width"] * row["height"])
@@ -70,6 +96,8 @@ def main():
     ax.set(xlim=(0, max(megapixels) * 1.05), ylim=(0, None))
     ax.legend(loc="upper left", frameon=False)
     save_plot(fig, "scaling.png")
+
+    plot_roi_pipeline()
 
 
 if __name__ == "__main__":
